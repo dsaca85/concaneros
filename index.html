@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Concañeros de dominó</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" id="ico" href="icono.svg"><link rel="icon" type="image/svg+xml" href="icono.svg">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Concañeros"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#dcdce1"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0b0b0d">
+<link rel="stylesheet" href="app.css"></head><body><main>
+<header><h1>Concañeros de dominó</h1><button id="cfg" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button></header>
+<div id="L"><div id="tile"></div>
+<div id="turn"><ol id="sale" aria-label="Quién sale"></ol><div id="mesa"><b id="mid"></b><button id="chg">Cambiar</button></div></div>
+<div id="zap"><p id="zt"></p><div class="bar"><i id="zb"></i></div></div>
+<div id="msg" aria-live="polite"></div>
+</div>
+<div id="R"><div id="clock"><div id="secs" role="group" aria-label="Tiempo por jugada"></div><div id="run"><p><span id="tw"></span><span id="left" role="timer"></span></p><div class="row"><button id="pause"></button><button class="go" id="pass"></button></div></div></div>
+<div class="row" id="acts"><button id="fresh">Empezar nueva partida</button><button id="snap"><svg viewBox="0 0 24 20" width="24" aria-hidden="true"><path d="M8 1h8l2 3h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4zM12 6.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2zm0 2.2a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z" fill="currentColor" fill-rule="evenodd"/></svg>Contar puntos con la cámara</button><button id="undo">Deshacer</button><button id="copy">Copiar resultado</button></div>
+<div id="hoy"><p><b id="hn"></b><small id="hp"></small></p><button id="fin">Finalizar la jornada de hoy</button></div>
+<section><h2 id="lh">Manos</h2><ol id="log"></ol></section>
+</div>
+<section id="nights"><h2>Noches anteriores</h2><ol id="nl"></ol></section>
+<section id="games"><h2>Partidas anteriores</h2><ol id="past"></ol></section>
+</main>
+<div id="toast" popover="manual" role="status"></div>
+<dialog id="hand" aria-labelledby="ht"><form id="hf">
+<h2 id="ht">Anotar mano</h2>
+<label>Ganó la mano<select id="who"></select></label>
+<label>Puntos<input id="pts" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="0"></label>
+<div id="cam"><button type="button" class="go" id="shoot"><svg viewBox="0 0 24 20" width="26" aria-hidden="true"><path d="M8 1h8l2 3h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4z" fill="currentColor"/><circle cx="12" cy="11" r="4.6" fill="var(--btn)"/><circle cx="12" cy="11" r="2.4" fill="currentColor"/></svg>Contar con la cámara</button>
+<button type="button" id="pick">Usar una foto</button><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fpic" accept="image/*" hidden></div>
+<p id="seen" class="note" aria-live="polite">Pon boca arriba las piedras que quedaron, separadas, y toma la foto desde arriba.</p>
+<canvas id="ph" hidden role="img" aria-label="Foto con los puntos marcados"></canvas>
+<details id="cnt"><summary>Contar tocando las piedras</summary><div id="tiles"></div></details>
+<p id="err" role="alert"></p>
+<div class="row"><button type="button" id="del">Borrar mano</button><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div>
+</form></dialog>
+<dialog id="names" aria-labelledby="nt"><form id="nf"><h2 id="nt">Nombres de la pareja</h2><p class="note" id="nn">El primero de la izquierda sale en la primera mano.</p>
+<label>Jugador 1<input id="q0" list="gnames" maxlength="16" autocomplete="off"></label><label>Jugador 2<input id="q1" list="gnames" maxlength="16" autocomplete="off"></label>
+<div class="row"><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+<dialog id="set" aria-labelledby="st"><h2 id="st" tabindex="-1" autofocus>Ajustes</h2><p class="note" id="sv" role="status">Guardando…</p>
+<button type="button" id="gopen"><span><b>Jugadores</b><small>Zapateros, partidas y notas de cada uno</small></span><span id="gn"></span></button>
+<section id="talk"><h3>Frases de la mesa</h3><p class="note">Ruedan por la pantalla cuando nadie está anotando. Toca una para corregirla.</p>
+<form id="add"><input id="say" maxlength="50" autocomplete="off" aria-label="Frase nueva" placeholder="Escribe una frase"><button class="go" id="sadd">Agregar</button></form><p id="fm" class="note" role="status"></p>
+<ul id="words"></ul>
+<div class="row" id="ctl"><label>Descanso después de<select id="idle"><option value="10">10 segundos</option><option value="15">15 segundos</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="0">Nunca</option></select></label><button id="see">Ver descanso</button></div></section>
+<section id="voz"><h3>Audios</h3><p class="note">Hasta 6 segundos cada uno. Suenan al azar y se guardan en este teléfono.</p>
+<div class="grp" data-m="punto"><h4>Al anotar puntos</h4><p class="note">Por ejemplo: «Mm, ok».</p><ul></ul><div class="row"><button type="button" class="go" data-rec="punto">Grabar</button><button type="button" data-up="punto">Subir audio o video</button></div></div>
+<div class="grp" data-m="zapato"><h4>Al 70 % del zapatero</h4><p class="note">Por ejemplo: «Ay, papá, zapato».</p><ul></ul><div class="row"><button type="button" class="go" data-rec="zapato">Grabar</button><button type="button" data-up="zapato">Subir audio o video</button></div></div>
+<p id="vm" role="status"></p><input type="file" id="fvoz" accept="audio/*,video/*" hidden></section>
+<form id="sf">
+<label>Meta de puntos<input id="goal" inputmode="numeric" maxlength="4"></label>
+<label class="chk"><input id="snd" type="checkbox">Sonido</label>
+
+<button type="button" id="wipe">Poner partidas ganadas en cero</button><button type="button" id="clean">Borrar partidas anteriores</button>
+<button class="go">Listo</button>
+</form></dialog>
+<dialog id="gente" aria-labelledby="gt"><div id="gl"><div class="top"><h2 id="gt" tabindex="-1" autofocus>Jugadores</h2><button type="button" data-x>Listo</button></div>
+<p class="note" id="gs">Cargando…</p>
+<form id="gf"><input id="gnew" maxlength="16" autocomplete="off" aria-label="Nombre del jugador" placeholder="Nombre del jugador"><button class="go">Agregar</button></form>
+<ul id="glist"></ul></div>
+<div id="gd" hidden><div class="top"><button type="button" id="gback">‹ Jugadores</button><button type="button" data-x>Listo</button></div>
+<input id="gname" maxlength="16" autocomplete="off" aria-label="Nombre"><p class="note" id="gw"></p>
+<div class="tal"><h3>Zapateros que dio</h3><div class="marks" id="td"></div><div class="step"><button type="button" data-t="d" data-by="-1" aria-label="Quitar uno">−</button><button type="button" class="go" data-t="d" data-by="1" aria-label="Sumar uno">+</button></div></div><div class="tal"><h3>Zapateros que recibió</h3><div class="marks" id="tr"></div><div class="step"><button type="button" data-t="r" data-by="-1" aria-label="Quitar uno">−</button><button type="button" class="go" data-t="r" data-by="1" aria-label="Sumar uno">+</button></div></div>
+<h3>Notas</h3><form id="nof"><textarea id="nota" rows="3" maxlength="600" aria-label="Nota" placeholder="¿Qué pasó en ese juego? ¿Quién se lo dio?"></textarea><button class="go" id="nsave">Guardar nota</button></form>
+<ul id="nlist"></ul><button type="button" id="gdel">Borrar jugador</button></div></dialog>
+<datalist id="gnames"></datalist>
+<dialog id="cierre" aria-labelledby="ct"><form id="cf"><h2 id="ct">¿Finalizar la jornada de hoy?</h2><p id="cq"></p><p class="note" id="cn"></p>
+<div class="row"><button type="button" data-x>Cancelar</button><button class="go">Finalizar</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="at"><form id="af"><h2 id="at" tabindex="-1" autofocus>Nueva partida</h2><p class="note">Escribe quién juega y marca quién sale en la primera mano. Su pareja queda a la izquierda.</p><p class="note" id="an">Se borran las manos de esta partida, que no ha terminado. Las partidas ganadas se conservan.</p>
+<div id="four"><fieldset class="A"><legend>Pareja 1</legend><div class="pj"><input id="j0" list="gnames" maxlength="16" autocomplete="off" aria-label="Nombre, pareja 1, jugador 1"><label data-r="0"><input type="radio" name="sal" value="0"><span>Sale</span></label></div><div class="pj"><input id="j2" list="gnames" maxlength="16" autocomplete="off" aria-label="Nombre, pareja 1, jugador 2"><label data-r="2"><input type="radio" name="sal" value="2"><span>Sale</span></label></div></fieldset><fieldset class="B"><legend>Pareja 2</legend><div class="pj"><input id="j1" list="gnames" maxlength="16" autocomplete="off" aria-label="Nombre, pareja 2, jugador 1"><label data-r="1"><input type="radio" name="sal" value="1"><span>Sale</span></label></div><div class="pj"><input id="j3" list="gnames" maxlength="16" autocomplete="off" aria-label="Nombre, pareja 2, jugador 2"><label data-r="3"><input type="radio" name="sal" value="3"><span>Sale</span></label></div></fieldset></div><p id="ae" role="alert"></p><div class="row"><button type="button" data-x>Cancelar</button><button class="go">Empezar partida</button></div></form></dialog>
+<dialog id="rest" aria-label="Descanso de pantalla"><div id="sky"></div><div id="rs"><b></b>Toca para volver</div></dialog>
+<dialog id="party" aria-labelledby="pt"><div id="rays"></div><div id="conf"></div><div id="pc"><h2 id="pt">¡Zapatero!</h2><p id="pw"></p>
+<svg viewBox="0 0 270 150" aria-hidden="true"><path d="M24 14Q60 30 104 12L122 50Q150 74 204 80Q256 86 258 122H20Q10 66 24 14Z" fill="#f5f5f7"/><path d="M20 122Q14 92 17 66Q60 104 130 100T258 122Z" fill="#d1d1d6"/><path d="M24 14Q60 30 104 12L107 20Q62 40 23 24Z" fill="#8e8e93"/><path d="M196 79Q256 85 258 122H200Q180 100 196 79Z" fill="#fff"/><path d="M112 56l24-12M126 68l24-13M143 77l22-14" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round"/><path d="M14 120H262V130Q262 138 254 138H84V148H14Z" fill="#ffd60a"/></svg>
+<svg class="cup" viewBox="0 0 120 120" aria-hidden="true"><path d="M32 22H14v10c0 16 9 26 24 28M88 22h18v10c0 16-9 26-24 28" fill="none" stroke="#e0b400" stroke-width="7"/><path d="M28 10h64v30c0 24-13 38-32 38S28 64 28 40z" fill="#ffd60a"/><path d="M76 10h16v30c0 24-13 38-32 38 12-8 16-22 16-38z" fill="#e0b400"/><path d="M54 76h12v16H54z" fill="#e0b400"/><path d="M36 92h48a4 4 0 0 1 4 4v14H32V96a4 4 0 0 1 4-4z" fill="#ffd60a"/><path d="M40 20h7v24c0 8 2 14 5 19-8-4-12-12-12-23z" fill="#fff3a8"/></svg>
+<div id="loser"></div><p id="joke"></p><ol id="rank"></ol><button id="bye">Seguir</button></div></dialog>
+<script src="app.js"></script></body></html>
