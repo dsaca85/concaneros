@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono. Con internet busca la versión nueva; sin internet usa la guardada
-const C='concaneros-0b5bf24b67',F=['./','index.html','app.css','app.js','manifest.webmanifest','icono.svg'];
+const C='concaneros-0f4f43f63e',F=['./','index.html','app.css','app.js','manifest.webmanifest','icono.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('concaneros-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

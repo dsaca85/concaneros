@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Concañeros"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#dcdce1"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0b0b0d">
 <link rel="stylesheet" href="app.css"></head><body><main>
 <header><h1>Concañeros de dominó</h1><button id="cfg" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button></header>
-<div id="L"><div id="tile"></div>
+<div id="L"><div id="marca"><div id="tile"></div><div class="bar" aria-hidden="true"><i id="zb"></i></div></div>
 <div id="turn"><ol id="sale" aria-label="Quién sale"></ol><div id="mesa"><b id="mid"></b><button id="chg">Acomodar</button></div></div>
-<div id="zap"><p id="zt"></p><div class="bar"><i id="zb"></i></div></div>
+<div id="zap"><p id="zt"></p></div>
 <div id="msg" aria-live="polite"></div>
 </div>
 <div id="R"><div id="clock"><div id="secs" role="group" aria-label="Tiempo por jugada"></div><div id="run"><p><span id="tw"></span><span id="left" role="timer"></span></p><div class="row"><button id="pause"></button><button class="go" id="pass"></button></div></div></div>
